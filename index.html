@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamires Nails - Agendamentos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .carousel {
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+        }
+        .carousel-item {
+            scroll-snap-align: start;
+        }
+        .time-slot:disabled {
+            background-color: #f3f4f6;
+            color: #d1d5db;
+            cursor: not-allowed;
+        }
+        .time-slot.booked {
+            background-color: #fee2e2;
+            color: #ef4444;
+            cursor: not-allowed;
+        }
+        .time-slot.available:hover {
+            background-color: #3b82f6;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-pink-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center">
+                    <i class="fas fa-spa text-pink-600 text-3xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold">Tamires Nails</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#services" class="hover:text-pink-200 transition">Serviços</a>
+                <a href="#gallery" class="hover:text-pink-200 transition">Galeria</a>
+                <a href="#contact" class="hover:text-pink-200 transition">Contato</a>
+            </nav>
+            <button id="loginBtn" class="bg-white text-pink-600 px-6 py-2 rounded-full font-semibold hover:bg-pink-100 transition">
+                <i class="fas fa-user mr-2"></i>Login
+            </button>
+            <!-- Este botão só aparece quando o usuário estiver logado -->
+            <button id="logoutBtnHeader" class="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 transition hidden">
+                <i class="fas fa-sign-out-alt mr-2"></i>Sair
+            </button>
+
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-pink-500 to-purple-500 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Transforme suas unhas em obras de Arte</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Agende seu horário com Tamires Dias Magalhães Oliveira, especialista em Nail Design</p>
+            <button id="scheduleBtn" class="bg-white text-pink-600 px-8 py-3 rounded-full font-bold text-lg hover:bg-pink-100 transition">
+                <i class="fas fa-calendar-alt mr-2"></i>Agendar Horário
+            </button>
+        </div>
+    </section>
+
+    <!-- Seção de Serviços -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Nossos Serviços</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="text-pink-500 text-4xl mb-4">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Manicure Completa</h3>
+                    <p class="text-gray-600 mb-4">Cuidados completos para suas mãos, incluindo corte, lixamento e esmaltação.</p>
+                    <p class="text-pink-600 font-bold">R$ 50,00</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="text-pink-500 text-4xl mb-4">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Alongamento de Gel</h3>
+                    <p class="text-gray-600 mb-4">Alongamento natural com gel para unhas mais longas e resistentes.</p>
+                    <p class="text-pink-600 font-bold">R$ 120,00</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="text-pink-500 text-4xl mb-4">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Nail Art Personalizada</h3>
+                    <p class="text-gray-600 mb-4">Designs exclusivos e personalizados para suas unhas.</p>
+                    <p class="text-pink-600 font-bold">R$ 80,00</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="text-pink-500 text-4xl mb-4">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Manutenção de Alongamento</h3>
+                    <p class="text-gray-600 mb-4">Manutenção periódica para manter seu alongamento perfeito.</p>
+                    <p class="text-pink-600 font-bold">R$ 90,00</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="text-pink-500 text-4xl mb-4">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Spa para Mãos</h3>
+                    <p class="text-gray-600 mb-4">Tratamento relaxante e hidratante para mãos ressecadas.</p>
+                    <p class="text-pink-600 font-bold">R$ 70,00</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="text-pink-500 text-4xl mb-4">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Pedicure Completa</h3>
+                    <p class="text-gray-600 mb-4">Cuidados completos para seus pés, incluindo corte, lixamento e esmaltação.</p>
+                    <p class="text-pink-600 font-bold">R$ 60,00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Carousel -->
+    <section id="gallery" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Nossos Trabalhos</h2>
+            <div class="relative">
+                <div class="carousel flex overflow-x-auto space-x-4 py-4 px-2 snap-x" style="scrollbar-width: none;">
+                    <div class="carousel-item flex-shrink-0 w-4/5 md:w-1/3">
+                        <img src="img1.png" alt="Nail Design" class="w-full h-64 md:h-80 object-cover rounded-lg shadow-md">
+                    </div>
+                    <div class="carousel-item flex-shrink-0 w-4/5 md:w-1/3">
+                        <img src="img2.png" alt="Nail Design" class="w-full h-64 md:h-80 object-cover rounded-lg shadow-md">
+                    </div>
+                    <div class="carousel-item flex-shrink-0 w-4/5 md:w-1/3">
+                        <img src="img3.png" alt="Nail Design" class="w-full h-64 md:h-80 object-cover rounded-lg shadow-md">
+                    </div>
+                    <div class="carousel-item flex-shrink-0 w-4/5 md:w-1/3">
+                        <img src="img4.png" alt="Nail Design" class="w-full h-64 md:h-80 object-cover rounded-lg shadow-md">
+                    </div>
+                    <div class="carousel-item flex-shrink-0 w-4/5 md:w-1/3">
+                        <img src="img5.png" alt="Nail Design" class="w-full h-64 md:h-80 object-cover rounded-lg shadow-md">
+                    </div>
+                    <div class="carousel-item flex-shrink-0 w-4/5 md:w-1/3">
+                        <img src="img6.png" alt="Nail Design" class="w-full h-64 md:h-80 object-cover rounded-lg shadow-md">
+                    </div>
+                    <div class="carousel-item flex-shrink-0 w-4/5 md:w-1/3">
+                        <img src="img7.png" alt="Nail Design" class="w-full h-64 md:h-80 object-cover rounded-lg shadow-md">
+                    </div>
+                    <div class="carousel-item flex-shrink-0 w-4/5 md:w-1/3">
+                        <img src="img8.png" alt="Nail Design" class="w-full h-64 md:h-80 object-cover rounded-lg shadow-md">
+                    </div>
+                    <div class="carousel-item flex-shrink-0 w-4/5 md:w-1/3">
+                        <img src="img9.png" alt="Nail Design" class="w-full h-64 md:h-80 object-cover rounded-lg shadow-md">
+                    </div>
+                    <div class="carousel-item flex-shrink-0 w-4/5 md:w-1/3">
+                        <img src="img10.png" alt="Nail Design" class="w-full h-64 md:h-80 object-cover rounded-lg shadow-md">
+                    </div>
+
+                </div>
+                <button class="carousel-prev absolute left-0 top-1/2 transform -translate-y-1/2 bg-white p-2 rounded-full shadow-md ml-2">
+                    <i class="fas fa-chevron-left text-pink-600"></i>
+                </button>
+                <button class="carousel-next absolute right-0 top-1/2 transform -translate-y-1/2 bg-white p-2 rounded-full shadow-md mr-2">
+                    <i class="fas fa-chevron-right text-pink-600"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção conatos -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Entre em Contato</h2>
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/2">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4">Informações de Contato</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-phone-alt text-pink-600 mr-4"></i>
+                                <a href="tel:+5561998199240" class="text-gray-700 hover:text-pink-600">(61) 9819-9240</a>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fab fa-whatsapp text-pink-600 mr-4"></i>
+                                <a href="https://wa.me/556198199240" class="text-gray-700 hover:text-pink-600">WhatsApp</a>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fab fa-instagram text-pink-600 mr-4"></i>
+                                <a href="https://www.instagram.com/tamiresmagalhaes.nails/" target="_blank" class="text-gray-700 hover:text-pink-600">@tamiresmagalhaes.nails</a>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-pink-600 mr-4"></i>
+                                <span class="text-gray-700">Santo Antônio do Descoberto - GO </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4">Horário de Funcionamento</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Segunda a Sexta</span>
+                                <span class="font-medium">08:00 - 18:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Sábado</span>
+                                <span class="font-medium">09:00 - 18:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Domingo</span>
+                                <span class="font-medium">Fechado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h2 class="text-xl font-bold">Tamires Nails</h2>
+                    <p class="text-gray-400">Nail Designer Profissional</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="https://www.instagram.com/tamiresmagalhaes.nails/" target="_blank" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="https://wa.me/5561986221356" target="_blank" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-gray-400 text-sm">
+                <p>© 2023 Tamires Nails. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-md">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-800">Login</h3>
+                    <button id="closeLoginModal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <label for="email" class="block text-gray-700 mb-2">E-mail</label>
+                        <input type="email" id="email" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label for="password" class="block text-gray-700 mb-2">Senha</label>
+                        <input type="password" id="password" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent" required>
+                    </div>
+                    <button type="submit" class="w-full bg-pink-600 text-white py-2 rounded-lg hover:bg-pink-700 transition">
+                        Entrar
+                    </button>
+                </form>
+                <p class="mt-4 text-center text-gray-600">
+                    Não tem uma conta? <button id="showRegister" class="text-pink-600 hover:underline">Cadastre-se</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de registro -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-md">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-800">Cadastro</h3>
+                    <button id="closeRegisterModal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="registerForm" class="space-y-4">
+                    <div>
+                        <label for="regName" class="block text-gray-700 mb-2">Nome Completo</label>
+                        <input type="text" id="regName" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label for="regEmail" class="block text-gray-700 mb-2">E-mail</label>
+                        <input type="email" id="regEmail" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label for="regPhone" class="block text-gray-700 mb-2">Telefone</label>
+                        <input type="tel" id="regPhone" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label for="regPassword" class="block text-gray-700 mb-2">Senha</label>
+                        <input type="password" id="regPassword" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label for="regConfirmPassword" class="block text-gray-700 mb-2">Confirmar Senha</label>
+                        <input type="password" id="regConfirmPassword" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent" required>
+                    </div>
+                    <button type="submit" class="w-full bg-pink-600 text-white py-2 rounded-lg hover:bg-pink-700 transition">
+                        Cadastrar
+                    </button>
+                </form>
+                <p class="mt-4 text-center text-gray-600">
+                    Já tem uma conta? <button id="showLogin" class="text-pink-600 hover:underline">Faça login</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal agendar serviço -->
+    <div id="scheduleModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-800">Agendar Serviço</h3>
+                    <button id="closeScheduleModal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="scheduleForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="service" class="block text-gray-700 mb-2">Serviço</label>
+                            <select id="service" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent" required>
+                                <option value="">Selecione um serviço</option>
+                                <option value="Manicure Completa">Manicure Completa - R$ 50,00</option>
+                                <option value="Alongamento de Gel">Alongamento de Gel - R$ 120,00</option>
+                                <option value="Nail Art Personalizada">Nail Art Personalizada - R$ 80,00</option>
+                                <option value="Manutenção de Alongamento">Manutenção de Alongamento - R$ 90,00</option>
+                                <option value="Spa para Mãos">Spa para Mãos - R$ 70,00</option>
+                                <option value="Pedicure Completa">Pedicure Completa - R$ 60,00</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="scheduleDate" class="block text-gray-700 mb-2">Data</label>
+                            <input type="date" id="scheduleDate" min="" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Horários Disponíveis</label>
+                        <div id="timeSlots" class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                            <!--"Horários disponíveis serão gerados aqui"-->
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="notes" class="block text-gray-700 mb-2">Observações (opcional)</label>
+                        <textarea id="notes" rows="3" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent"></textarea>
+                    </div>
+                    
+                    <button type="submit" id="submitSchedule" class="w-full bg-pink-600 text-white py-3 rounded-lg hover:bg-pink-700 transition font-semibold">
+                        Confirmar Agendamento
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="fixed inset-0 bg-gray-100 z-50 hidden overflow-y-auto">
+        <div class="min-h-screen">
+            <!-- Admin Header -->
+            <header class="bg-gray-800 text-white shadow-lg">
+                <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                    <div class="flex items-center space-x-4">
+                        <h1 class="text-xl font-bold">Painel Administrativo</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span id="adminGreeting" class="hidden md:block">Bem-vindo, Admin</span>
+                        <button id="logoutBtnAdmin" class="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 transition hidden">
+                            <i class="fas fa-sign-out-alt mr-2"></i>Sair
+                        </button>
+
+                    </div>
+                </div>
+            </header>
+
+            <!-- Admin Content -->
+            <div class="container mx-auto px-4 py-8">
+                <div class="flex flex-col md:flex-row gap-6">
+                    <!-- Sidebar -->
+                    <div class="md:w-1/4">
+                        <div class="bg-white rounded-lg shadow-md p-4">
+                            <h2 class="text-xl font-semibold mb-4 text-gray-800">Menu</h2>
+                            <ul class="space-y-2">
+                                <li>
+                                    <button id="viewAppointmentsBtn" class="w-full text-left px-4 py-2 rounded-lg bg-pink-100 text-pink-700 font-medium">
+                                        <i class="fas fa-calendar-alt mr-2"></i>Agendamentos
+                                    </button>
+                                </li>
+                                <li>
+                                    <button id="viewClientsBtn" class="w-full text-left px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700">
+                                        <i class="fas fa-users mr-2"></i>Clientes
+                                    </button>
+                                </li>
+                                <li>
+                                    <button id="viewServicesBtn" class="w-full text-left px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700">
+                                        <i class="fas fa-spa mr-2"></i>Serviços
+                                    </button>
+                                </li>
+                                <li>
+                                    <button id="viewReportsBtn" class="w-full text-left px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700">
+                                        <i class="fas fa-chart-line mr-2"></i>Relatórios Financeiros
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="md:w-3/4">
+                        <!-- Appointments Section -->
+                        <div id="appointmentsSection" class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h2 class="text-2xl font-bold text-gray-800">Agendamentos</h2>
+                                <div class="flex space-x-2">
+                                    <div class="relative">
+                                        <input type="text" id="searchAppointments" placeholder="Buscar..." class="px-4 py-2 border rounded-lg pr-10">
+                                        <i class="fas fa-search absolute right-3 top-3 text-gray-400"></i>
+                                    </div>
+                                    <select id="filterStatus" class="px-4 py-2 border rounded-lg">
+                                        <option value="all">Todos</option>
+                                        <option value="upcoming">Próximos</option>
+                                        <option value="past">Passados</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full bg-white">
+                                    <thead>
+                                        <tr class="bg-gray-100 text-gray-700">
+                                            <th class="py-3 px-4 text-left">Cliente</th>
+                                            <th class="py-3 px-4 text-left">Serviço</th>
+                                            <th class="py-3 px-4 text-left">Data</th>
+                                            <th class="py-3 px-4 text-left">Horário</th>
+                                            <th class="py-3 px-4 text-left">Valor</th>
+                                            <th class="py-3 px-4 text-left">Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="appointmentsList" class="divide-y divide-gray-200">
+                                        <!-- Appointments will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Clients Section -->
+                        <div id="clientsSection" class="bg-white rounded-lg shadow-md p-6 hidden">
+                            <div class="flex justify-between items-center mb-6">
+                                <h2 class="text-2xl font-bold text-gray-800">Clientes</h2>
+                                <div class="relative">
+                                    <input type="text" id="searchClients" placeholder="Buscar clientes..." class="px-4 py-2 border rounded-lg pr-10">
+                                    <i class="fas fa-search absolute right-3 top-3 text-gray-400"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full bg-white">
+                                    <thead>
+                                        <tr class="bg-gray-100 text-gray-700">
+                                            <th class="py-3 px-4 text-left">Nome</th>
+                                            <th class="py-3 px-4 text-left">E-mail</th>
+                                            <th class="py-3 px-4 text-left">Telefone</th>
+                                            <th class="py-3 px-4 text-left">Agendamentos</th>
+                                            <th class="py-3 px-4 text-left">Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="clientsList" class="divide-y divide-gray-200">
+                                        <!-- Clients will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Services Section -->
+                        <div id="servicesSection" class="bg-white rounded-lg shadow-md p-6 hidden">
+                            <div class="flex justify-between items-center mb-6">
+                                <h2 class="text-2xl font-bold text-gray-800">Serviços</h2>
+                                <button id="addServiceBtn" class="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 transition">
+                                    <i class="fas fa-plus mr-2"></i>Adicionar Serviço
+                                </button>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="servicesList">
+                                <!-- Services will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Service Modal -->
+    <div id="serviceModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-md">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="serviceModalTitle" class="text-2xl font-bold text-gray-800">Adicionar Serviço</h3>
+                    <button id="closeServiceModal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="serviceForm" class="space-y-4">
+                    <input type="hidden" id="serviceId">
+                    <div>
+                        <label for="serviceName" class="block text-gray-700 mb-2">Nome do Serviço</label>
+                        <input type="text" id="serviceName" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label for="servicePrice" class="block text-gray-700 mb-2">Preço (R$)</label>
+                        <input type="number" id="servicePrice" step="0.01" min="0" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label for="serviceDuration" class="block text-gray-700 mb-2">Duração (horas)</label>
+                        <input type="number" id="serviceDuration" min="1" max="8" value="2" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label for="serviceDescription" class="block text-gray-700 mb-2">Descrição</label>
+                        <textarea id="serviceDescription" rows="3" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent"></textarea>
+                    </div>
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" id="cancelService" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100">
+                            Cancelar
+                        </button>
+                        <button type="submit" id="saveService" class="px-4 py-2 bg-pink-600 text-white rounded-lg hover:bg-pink-700">
+                            Salvar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-md">
+            <div class="p-6">
+                <div class="flex justify-center mb-4">
+                    <i class="fas fa-exclamation-circle text-4xl text-yellow-500"></i>
+                </div>
+                <h3 id="confirmationTitle" class="text-xl font-bold text-center mb-4">Confirmar ação</h3>
+                <p id="confirmationMessage" class="text-center mb-6">Tem certeza que deseja realizar esta ação?</p>
+                <div class="flex justify-center space-x-4">
+                    <button id="cancelAction" class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-100">
+                        Cancelar
+                    </button>
+                    <button id="confirmAction" class="px-6 py-2 bg-pink-600 text-white rounded-lg hover:bg-pink-700">
+                        Confirmar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div id="successNotification" class="fixed top-4 right-1 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-3 transform translate-x-full transition-transform duration-300 z-50">
+        <i class="fas fa-check-circle"></i>
+        <span id="successMessage">Operação realizada com sucesso!</span>
+    </div>
+
+    <script>
+        // Sample data
+        let users = [
+            { id: 1, name: "Admin", email: "admin@tamires.com", password: "123456789", phone: "", isAdmin: true },
+            { id: 2, name: "Cliente Teste", email: "cliente@teste.com", password: "123456", phone: "61999999999", isAdmin: false }
+        ];
+
+        let services = [
+            { id: 1, name: "Manicure Completa", price: 50.00, duration: 2, description: "Cuidados completos para suas mãos, incluindo corte, lixamento e esmaltação." },
+            { id: 2, name: "Alongamento de Gel", price: 120.00, duration: 2, description: "Alongamento natural com gel para unhas mais longas e resistentes." },
+            { id: 3, name: "Nail Art Personalizada", price: 80.00, duration: 2, description: "Designs exclusivos e personalizados para suas unhas." },
+            { id: 4, name: "Manutenção de Alongamento", price: 90.00, duration: 2, description: "Manutenção periódica para manter seu alongamento perfeito." },
+            { id: 5, name: "Spa para Mãos", price: 70.00, duration: 2, description: "Tratamento relaxante e hidratante para mãos ressecadas." },
+            { id: 6, name: "Pedicure Completa", price: 60.00, duration: 2, description: "Cuidados completos para seus pés, incluindo corte, lixamento e esmaltação." }
+        ];
+
+        let appointments = [
+            { id: 1, userId: 2, serviceId: 2, date: "2023-07-15", time: "10:00", notes: "Quero alongamento francês", status: "confirmed" },
+            { id: 2, userId: 2, serviceId: 3, date: "2023-07-20", time: "14:00", notes: "Nail art floral", status: "confirmed" }
+        ];
+
+        // Current user
+        let currentUser = null;
+
+        // DOM Elements
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const scheduleModal = document.getElementById('scheduleModal');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const serviceModal = document.getElementById('serviceModal');
+        const confirmationModal = document.getElementById('confirmationModal');
+        const successNotification = document.getElementById('successNotification');
+
+        // Buttons
+        const loginBtn = document.getElementById('loginBtn');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const showRegister = document.getElementById('showRegister');
+        const showLogin = document.getElementById('showLogin');
+        const closeRegisterModal = document.getElementById('closeRegisterModal');
+        const scheduleBtn = document.getElementById('scheduleBtn');
+        const closeScheduleModal = document.getElementById('closeScheduleModal');
+        const logoutBtnHeader = document.getElementById('logoutBtnHeader');
+        const logoutBtnAdmin = document.getElementById('logoutBtnAdmin');
+        const closeServiceModal = document.getElementById('closeServiceModal');
+        const cancelService = document.getElementById('cancelService');
+        const addServiceBtn = document.getElementById('addServiceBtn');
+        const cancelAction = document.getElementById('cancelAction');
+
+        // Forms
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const scheduleForm = document.getElementById('scheduleForm');
+        const serviceForm = document.getElementById('serviceForm');
+
+        // Admin sections
+        const viewAppointmentsBtn = document.getElementById('viewAppointmentsBtn');
+        const viewClientsBtn = document.getElementById('viewClientsBtn');
+        const viewServicesBtn = document.getElementById('viewServicesBtn');
+        const appointmentsSection = document.getElementById('appointmentsSection');
+        const clientsSection = document.getElementById('clientsSection');
+        const servicesSection = document.getElementById('servicesSection');
+
+        // Carousel
+        const carousel = document.querySelector('.carousel');
+        const carouselPrev = document.querySelector('.carousel-prev');
+        const carouselNext = document.querySelector('.carousel-next');
+
+        // Event Listeners
+        loginBtn.addEventListener('click', () => loginModal.classList.remove('hidden'));
+        closeLoginModal.addEventListener('click', () => loginModal.classList.add('hidden'));
+        showRegister.addEventListener('click', () => {
+            loginModal.classList.add('hidden');
+            registerModal.classList.remove('hidden');
+        });
+        showLogin.addEventListener('click', () => {
+            registerModal.classList.add('hidden');
+            loginModal.classList.remove('hidden');
+        });
+        closeRegisterModal.addEventListener('click', () => registerModal.classList.add('hidden'));
+        scheduleBtn.addEventListener('click', showScheduleModal);
+        closeScheduleModal.addEventListener('click', () => scheduleModal.classList.add('hidden'));
+        logoutBtnHeader.addEventListener('click', logout);
+        logoutBtnAdmin.addEventListener('click', logout);
+        closeServiceModal.addEventListener('click', () => serviceModal.classList.add('hidden'));
+        cancelService.addEventListener('click', () => serviceModal.classList.add('hidden'));
+        addServiceBtn.addEventListener('click', () => showServiceModal());
+        cancelAction.addEventListener('click', () => confirmationModal.classList.add('hidden'));
+
+        // Admin section buttons
+        viewAppointmentsBtn.addEventListener('click', () => {
+            appointmentsSection.classList.remove('hidden');
+            clientsSection.classList.add('hidden');
+            servicesSection.classList.add('hidden');
+            viewAppointmentsBtn.classList.add('bg-pink-100', 'text-pink-700');
+            viewAppointmentsBtn.classList.remove('hover:bg-gray-100', 'text-gray-700');
+            viewClientsBtn.classList.remove('bg-pink-100', 'text-pink-700');
+            viewClientsBtn.classList.add('hover:bg-gray-100', 'text-gray-700');
+            viewServicesBtn.classList.remove('bg-pink-100', 'text-pink-700');
+            viewServicesBtn.classList.add('hover:bg-gray-100', 'text-gray-700');
+            loadAppointments();
+        });
+
+        viewClientsBtn.addEventListener('click', () => {
+            appointmentsSection.classList.add('hidden');
+            clientsSection.classList.remove('hidden');
+            servicesSection.classList.add('hidden');
+            viewAppointmentsBtn.classList.remove('bg-pink-100', 'text-pink-700');
+            viewAppointmentsBtn.classList.add('hover:bg-gray-100', 'text-gray-700');
+            viewClientsBtn.classList.add('bg-pink-100', 'text-pink-700');
+            viewClientsBtn.classList.remove('hover:bg-gray-100', 'text-gray-700');
+            viewServicesBtn.classList.remove('bg-pink-100', 'text-pink-700');
+            viewServicesBtn.classList.add('hover:bg-gray-100', 'text-gray-700');
+            loadClients();
+        });
+
+        viewServicesBtn.addEventListener('click', () => {
+            appointmentsSection.classList.add('hidden');
+            clientsSection.classList.add('hidden');
+            servicesSection.classList.remove('hidden');
+            viewAppointmentsBtn.classList.remove('bg-pink-100', 'text-pink-700');
+            viewAppointmentsBtn.classList.add('hover:bg-gray-100', 'text-gray-700');
+            viewClientsBtn.classList.remove('bg-pink-100', 'text-pink-700');
+            viewClientsBtn.classList.add('hover:bg-gray-100', 'text-gray-700');
+            viewServicesBtn.classList.add('bg-pink-100', 'text-pink-700');
+            viewServicesBtn.classList.remove('hover:bg-gray-100', 'text-gray-700');
+            loadServices();
+        });
+
+        // Carousel navigation
+        carouselPrev.addEventListener('click', () => {
+            carousel.scrollBy({ left: -300, behavior: 'smooth' });
+        });
+
+        carouselNext.addEventListener('click', () => {
+            carousel.scrollBy({ left: 300, behavior: 'smooth' });
+        });
+
+                // Form submissions
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                loginModal.classList.add('hidden');
+                showSuccessNotification('Login realizado com sucesso!');
+                
+                // Mostra os botões de logout após login bem-sucedido
+                logoutBtnHeader.classList.remove('hidden');
+                logoutBtnAdmin.classList.remove('hidden');
+                
+                if (user.isAdmin) {
+                    document.getElementById('adminGreeting').textContent = `Bem-vindo, ${user.name}`;
+                    adminDashboard.classList.remove('hidden');
+                    loadAppointments();
+                } else {
+                    loginBtn.innerHTML = `<i class="fas fa-user mr-2"></i>${user.name}`;
+                }
+
+            } else {
+                alert('E-mail ou senha incorretos!');
+            }
+        });
+
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('As senhas não coincidem!');
+                return;
+            }
+            
+            if (users.some(u => u.email === email)) {
+                alert('Este e-mail já está cadastrado!');
+                return;
+            }
+            
+            const newUser = {
+                id: users.length + 1,
+                name,
+                email,
+                password,
+                phone,
+                isAdmin: false
+            };
+            
+            users.push(newUser);
+            registerModal.classList.add('hidden');
+            showSuccessNotification('Cadastro realizado com sucesso!');
+            document.getElementById('email').value = email;
+            document.getElementById('password').value = password;
+            loginModal.classList.remove('hidden');
+        });
+
+        scheduleForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (!currentUser) {
+                alert('Você precisa fazer login para agendar!');
+                scheduleModal.classList.add('hidden');
+                loginModal.classList.remove('hidden');
+                return;
+            }
+            
+            const serviceSelect = document.getElementById('service');
+            const serviceName = serviceSelect.options[serviceSelect.selectedIndex].text;
+            const servicePrice = parseFloat(serviceName.split('R$ ')[1].replace(',', '.'));
+            const serviceId = services.find(s => s.name === serviceName.split(' - ')[0]).id;
+            const date = document.getElementById('scheduleDate').value;
+            const time = document.querySelector('input[name="time"]:checked').value;
+            const notes = document.getElementById('notes').value;
+            
+            const newAppointment = {
+                id: appointments.length + 1,
+                userId: currentUser.id,
+                serviceId,
+                date,
+                time,
+                notes,
+                status: 'confirmed'
+            };
+            
+            appointments.push(newAppointment);
+            scheduleModal.classList.add('hidden');
+            showSuccessNotification('Agendamento realizado com sucesso!');
+            
+            // Reset form
+            scheduleForm.reset();
+        });
+
+        serviceForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const id = document.getElementById('serviceId').value;
+            const name = document.getElementById('serviceName').value;
+            const price = parseFloat(document.getElementById('servicePrice').value);
+            const duration = parseInt(document.getElementById('serviceDuration').value);
+            const description = document.getElementById('serviceDescription').value;
+            
+            if (id) {
+                // Edit existing service
+                const index = services.findIndex(s => s.id == id);
+                services[index] = { id: parseInt(id), name, price, duration, description };
+                showSuccessNotification('Serviço atualizado com sucesso!');
+            } else {
+                // Add new service
+                const newService = {
+                    id: services.length + 1,
+                    name,
+                    price,
+                    duration,
+                    description
+                };
+                services.push(newService);
+                showSuccessNotification('Serviço adicionado com sucesso!');
+            }
+            
+            serviceModal.classList.add('hidden');
+            loadServices();
+        });
+
+        // Set minimum date for scheduling (today)
+        document.getElementById('scheduleDate').min = new Date().toISOString().split('T')[0];
+
+        // Functions
+        function showScheduleModal() {
+            if (!currentUser) {
+                loginModal.classList.remove('hidden');
+                return;
+            }
+            
+            scheduleModal.classList.remove('hidden');
+            generateTimeSlots();
+        }
+
+        function generateTimeSlots() {
+            const timeSlotsContainer = document.getElementById('timeSlots');
+            timeSlotsContainer.innerHTML = '';
+            
+            const dateInput = document.getElementById('scheduleDate');
+            dateInput.addEventListener('change', () => {
+                generateTimeSlots();
+            });
+            
+            const selectedDate = dateInput.value;
+            if (!selectedDate) return;
+            
+            // Check if date is in the past
+            const today = new Date();
+            const selected = new Date(selectedDate);
+            if (selected < today && selected.toDateString() !== today.toDateString()) {
+                timeSlotsContainer.innerHTML = '<p class="text-red-500 col-span-3">Não é possível agendar para datas passadas</p>';
+                return;
+            }
+            
+            // Generate time slots from 08:00 to 20:00 (last appointment starts at 20:00 for 2-hour service)
+            const startHour = 8;
+            const endHour = 18;
+            const interval = 2; // hours
+            
+            // Get booked appointments for selected date
+            const bookedAppointments = appointments.filter(a => a.date === selectedDate);
+            
+            for (let hour = startHour; hour <= endHour; hour += interval) {
+                const time = `${hour.toString().padStart(2, '0')}:00`;
+                const isBooked = bookedAppointments.some(a => a.time === time);
+                
+                const timeSlot = document.createElement('button');
+                timeSlot.type = 'button';
+                timeSlot.className = `time-slot px-4 py-2 border rounded-lg text-center ${isBooked ? 'booked' : 'available'}`;
+                timeSlot.textContent = time;
+                timeSlot.disabled = isBooked;
+                
+                if (!isBooked) {
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = 'time';
+                    radio.value = time;
+                    radio.id = `time-${time}`;
+                    radio.className = 'hidden';
+                    
+                    timeSlot.addEventListener('click', () => {
+                        document.querySelectorAll('input[name="time"]').forEach(r => r.checked = false);
+                        radio.checked = true;
+                        timeSlot.classList.add('bg-pink-600', 'text-white');
+                    });
+                    
+                    timeSlot.prepend(radio);
+                }
+                
+                timeSlotsContainer.appendChild(timeSlot);
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            adminDashboard.classList.add('hidden');
+            loginBtn.innerHTML = '<i class="fas fa-user mr-2"></i>Login';
+            logoutBtnHeader.classList.add('hidden');
+            logoutBtnAdmin.classList.add('hidden');
+            showSuccessNotification('Logout realizado com sucesso!');
+        }
+
+
+        function loadAppointments() {
+            const appointmentsList = document.getElementById('appointmentsList');
+            appointmentsList.innerHTML = '';
+
+            // Ordenar os agendamentos por data e hora
+            const sortedAppointments = [...appointments].sort((a, b) => {
+                const dateA = new Date(`${a.date} ${a.time}`);
+                const dateB = new Date(`${b.date} ${b.time}`);
+                return dateA - dateB;
+            });
+
+            sortedAppointments.forEach((app, index) => {
+                const user = users.find(u => u.id === app.userId);
+                const service = services.find(s => s.id === app.serviceId);
+
+                if (!user || !service) return;
+
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50';
+
+                row.innerHTML = `
+                    <td class="py-3 px-4" contenteditable="true" onblur="editUserField(${user.id}, 'name', this.textContent)">${user.name}</td>
+                    <td class="py-3 px-4" contenteditable="true" onblur="editServiceField(${service.id}, 'name', this.textContent)">${service.name}</td>
+                    <td class="py-3 px-4" contenteditable="true" onblur="editAppointmentField(${app.id}, 'date', this.textContent)">${formatDate(app.date)}</td>
+                    <td class="py-3 px-4" contenteditable="true" onblur="editAppointmentField(${app.id}, 'time', this.textContent)">${app.time}</td>
+                    <td class="py-3 px-4" contenteditable="true" onblur="editServiceField(${service.id}, 'price', this.textContent.replace('R$', '').trim())">R$ ${service.price.toFixed(2)}</td>
+                    <td class="py-3 px-4">
+                        <td class="py-3 px-4">
+                            <button class="mark-paid p-1 text-green-600 hover:text-green-800 ml-2" data-id="${app.id}">
+                                <i class="fas fa-dollar-sign"></i>
+                            </button>
+                            <button class="edit-appointment p-1 text-blue-500 hover:text-blue-700" data-id="${app.id}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="delete-appointment p-1 text-red-500 hover:text-red-700 ml-2" data-id="${app.id}">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    `;
+
+                    appointmentsList.appendChild(row);
+                });
+
+                
+            // Add event listeners to edit and delete buttons
+            document.querySelectorAll('.edit-appointment').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.currentTarget.getAttribute('data-id');
+                    editAppointment(id);
+                });
+            });
+            
+            document.querySelectorAll('.delete-appointment').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.currentTarget.getAttribute('data-id');
+                    showConfirmationModal(
+                        'Confirmar exclusão',
+                        'Tem certeza que deseja excluir este agendamento?',
+                        () => deleteAppointment(id)
+                    );
+                });
+            });
+        }
+
+        function loadClients() {
+            const clientsList = document.getElementById('clientsList');
+            clientsList.innerHTML = '';
+
+            // Filtrar apenas clientes (sem acesso admin)
+            const clientUsers = users.filter(u => !u.isAdmin);
+
+            clientUsers.forEach(user => {
+                const userAppointments = appointments.filter(a => a.userId === user.id);
+
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="py-3 px-4" contenteditable="true" onblur="editUserField(${user.id}, 'name', this.textContent)">${user.name}</td>
+                    <td class="py-3 px-4" contenteditable="true" onblur="editUserField(${user.id}, 'email', this.textContent)">${user.email}</td>
+                    <td class="py-3 px-4" contenteditable="true" onblur="editUserField(${user.id}, 'phone', this.textContent)">${user.phone || 'N/A'}</td>
+                    <td class="py-3 px-4">${userAppointments.length}</td>
+                    <td class="py-3 px-4">
+                        <button class="view-client p-1 text-blue-500 hover:text-blue-700" data-id="${user.id}">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="delete-client p-1 text-red-500 hover:text-red-700 ml-2" data-id="${user.id}">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </td>
+                `;
+
+                clientsList.appendChild(row);
+            });
+
+            // Event listeners dos botões
+            document.querySelectorAll('.view-client').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.currentTarget.getAttribute('data-id');
+                    viewClient(id);
+                });
+            });
+
+            document.querySelectorAll('.delete-client').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.currentTarget.getAttribute('data-id');
+                    showConfirmationModal(
+                        'Confirmar exclusão',
+                        'Tem certeza que deseja excluir este cliente? Todos os agendamentos relacionados também serão excluídos.',
+                        () => deleteClient(id)
+                    );
+                });
+            });
+        }
+
+
+        function loadServices() {
+            const servicesList = document.getElementById('servicesList');
+            servicesList.innerHTML = '';
+            
+            services.forEach(service => {
+                const card = document.createElement('div');
+                card.className = 'bg-gray-50 p-4 rounded-lg shadow-md';
+                card.innerHTML = `
+                    <h3 class="text-lg font-semibold mb-2">${service.name}</h3>
+                    <p class="text-gray-600 mb-2">${service.description}</p>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="font-bold text-pink-600">R$ ${service.price.toFixed(2)}</span>
+                            <span class="text-gray-500 ml-2">${service.duration}h</span>
+                        </div>
+                        <div>
+                            <button class="edit-service p-1 text-blue-500 hover:text-blue-700" data-id="${service.id}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="delete-service p-1 text-red-500 hover:text-red-700 ml-2" data-id="${service.id}">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                servicesList.appendChild(card);
+            });
+            
+            // Add event listeners to edit and delete buttons
+            document.querySelectorAll('.edit-service').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.currentTarget.getAttribute('data-id');
+                    editService(id);
+                });
+            });
+            
+            document.querySelectorAll('.delete-service').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.currentTarget.getAttribute('data-id');
+                    showConfirmationModal(
+                        'Confirmar exclusão',
+                        'Tem certeza que deseja excluir este serviço? Todos os agendamentos relacionados também serão excluídos.',
+                        () => deleteService(id)
+                    );
+                });
+            });
+        }
+
+        function editAppointment(id) {
+            // Implementation for editing an appointment
+            alert(`Editar agendamento ${id}`);
+        }
+
+        function deleteAppointment(id) {
+            const index = appointments.findIndex(a => a.id == id);
+            if (index !== -1) {
+                appointments.splice(index, 1);
+                loadAppointments();
+                showSuccessNotification('Agendamento excluído com sucesso!');
+            }
+            confirmationModal.classList.add('hidden');
+        }
+
+                // Escutador de cliques em toda a página
+        document.addEventListener('click', function(evento) {
+            // Verifica se o clique foi no botão de "Pago"
+            if (evento.target.closest('.botao-pago')) {
+                const idAgendamento = evento.target.closest('.botao-pago').getAttribute('data-id');
+
+                // Busca o agendamento pelo ID
+                const agendamento = agendamentos.find(a => a.id === idAgendamento);
+                if (!agendamento) return;
+
+                // Busca o serviço relacionado ao agendamento
+                const servico = servicos.find(s => s.id === agendamento.serviceId);
+                const dataChave = agendamento.date; // Ex: '2025-05-22'
+                const valor = servico.price;
+
+                // Recupera ou cria o livro-caixa
+                let livroCaixa = JSON.parse(localStorage.getItem('livroCaixa')) || {};
+
+                // Se não houver entrada para a data, inicializa
+                if (!livroCaixa[dataChave]) {
+                    livroCaixa[dataChave] = { receitas: 0, despesas: 0 };
+                }
+
+                // Soma o valor na receita do dia
+                livroCaixa[dataChave].receitas += valor;
+
+                // Salva no localStorage
+                localStorage.setItem('livroCaixa', JSON.stringify(livroCaixa));
+
+                // Marca o agendamento como pago
+                agendamento.pago = true;
+
+                // Salva os agendamentos atualizados
+                localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+
+                // Exibe alerta de sucesso
+                exibirAlerta('Pagamento registrado com sucesso!', 'sucesso');
+
+                // Recarrega a lista
+
+                carregarAgendamentos();
+            }
+        });
+
+
+        function viewClient(id) {
+            // Implementation for viewing client details
+            alert(`Visualizar cliente ${id}`);
+        }
+
+        function deleteClient(id) {
+            // Delete client's appointments first
+            appointments = appointments.filter(a => a.userId != id);
+            
+            // Then delete the client
+            const index = users.findIndex(u => u.id == id);
+            if (index !== -1) {
+                users.splice(index, 1);
+                loadClients();
+                showSuccessNotification('Cliente excluído com sucesso!');
+            }
+            confirmationModal.classList.add('hidden');
+        }
+
+        function showServiceModal(serviceId = null) {
+            const title = document.getElementById('serviceModalTitle');
+            const form = document.getElementById('serviceForm');
+            
+            if (serviceId) {
+                // Edit mode
+                title.textContent = 'Editar Serviço';
+                const service = services.find(s => s.id == serviceId);
+                
+                document.getElementById('serviceId').value = service.id;
+                document.getElementById('serviceName').value = service.name;
+                document.getElementById('servicePrice').value = service.price;
+                document.getElementById('serviceDuration').value = service.duration;
+                document.getElementById('serviceDescription').value = service.description;
+            } else {
+                // Add mode
+                title.textContent = 'Adicionar Serviço';
+                form.reset();
+                document.getElementById('serviceId').value = '';
+            }
+            
+            serviceModal.classList.remove('hidden');
+        }
+
+        function editService(id) {
+            showServiceModal(id);
+        }
+
+        function deleteService(id) {
+            // Delete related appointments first
+            appointments = appointments.filter(a => a.serviceId != id);
+            
+            // Then delete the service
+            const index = services.findIndex(s => s.id == id);
+            if (index !== -1) {
+                services.splice(index, 1);
+                loadServices();
+                showSuccessNotification('Serviço excluído com sucesso!');
+            }
+            confirmationModal.classList.add('hidden');
+        }
+
+        function showConfirmationModal(title, message, confirmCallback) {
+            document.getElementById('confirmationTitle').textContent = title;
+            document.getElementById('confirmationMessage').textContent = message;
+            confirmationModal.classList.remove('hidden');
+            
+            const confirmBtn = document.getElementById('confirmAction');
+            // Remove previous event listeners
+            confirmBtn.replaceWith(confirmBtn.cloneNode(true));
+            
+            document.getElementById('confirmAction').addEventListener('click', () => {
+                confirmCallback();
+            });
+        }
+
+        function showSuccessNotification(message) {
+            document.getElementById('successMessage').textContent = message;
+            successNotification.classList.remove('translate-x-full');
+            
+            setTimeout(() => {
+                successNotification.classList.add('translate-x-full');
+            }, 3000);
+        }
+
+        function formatDate(dateString) {
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('pt-BR', options);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set minimum date for scheduling to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('scheduleDate').min = today;
+            
+            // Default to appointments section in admin dashboard
+            viewAppointmentsBtn.click();
+        });
+    </script>
+</body>
+</html>
